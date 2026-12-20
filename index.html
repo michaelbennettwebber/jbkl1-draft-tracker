@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>JB Keeper League 1 · Draft Tracker</title>
-<meta name="theme-color" content="#c2561a">
+<meta name="theme-color" content="#b45a34">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="JBKL1">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -17,7 +17,7 @@
 <style>
 :root{color-scheme:dark;
 --bg:#323233;--ink:#f2f2ef;--mute:#b4b5b1;--line:#4a4b4c;--soft:#3d3e3f;
---field:#c2561a;--fieldink:#fff;--hi:#ff9a5c;--up:#3ee07f;--down:#ff7a6b}
+--field:#b45a34;--fieldink:#fff;--hi:#f2a07a;--up:#3ee07f;--down:#ff7a6b}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 html{overflow-x:hidden;overscroll-behavior-x:none;max-width:100%}
@@ -232,7 +232,7 @@ const $=s=>document.querySelector(s),esc=s=>String(s==null?"":s).replace(/[&<>"]
 const C=id=>D.coaches.find(c=>c.id===id)||{id,name:id,club:""};
 const CLUBFULL={Dockers:"Fremantle Dockers",Cats:"Geelong Cats",Bombers:"Essendon Bombers",Blues:"Carlton Blues",Lions:"Brisbane Lions",Bulldogs:"Western Bulldogs",Power:"Port Adelaide Power",Giants:"GWS Giants",Swans:"Sydney Swans",Demons:"Melbourne Demons"};
 const PRIME={Dockers:"#4b1d8f",Cats:"#1c3c63",Bombers:"#cc2031",Blues:"#13294b",Lions:"#7b003c",Bulldogs:"#014896",Power:"#008aab",Giants:"#f15c22",Swans:"#ed171f",Demons:"#1b2160"};
-const prime=id=>PRIME[C(id).club]||"#c2561a";
+const prime=id=>PRIME[C(id).club]||"#b45a34";
 const clubName=c=>CLUBFULL[c.club]||c.club;
 const YEARS=()=>Object.keys(D.years).sort();
 function owners(){
