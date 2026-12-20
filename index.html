@@ -172,6 +172,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-bet
  #toast{bottom:calc(80px + env(safe-area-inset-bottom))!important}
 }
 @media (max-width:380px){h1{font-size:26px!important}.a2hs{font-size:10.5px!important;padding:0 8px!important}}
+#catpop{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.82);display:grid;place-items:center;padding:24px;opacity:0;transition:opacity .2s}
+#catpop.on{opacity:1}
+#catpop img{width:min(86vw,460px);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.7);transform:scale(.3) rotate(-12deg);animation:catin .55s cubic-bezier(.2,1.6,.4,1) forwards,catshake .12s .55s 6 alternate}
+@keyframes catin{to{transform:scale(1) rotate(0)}}
+@keyframes catshake{from{transform:translateX(-6px) rotate(-2deg)}to{transform:translateX(6px) rotate(2deg)}}
+#catpop p{margin:14px 0 0;text-align:center;color:#fff;font:400 34px/1 "Bebas Neue";letter-spacing:1px}
 </style>
 </head>
 <body>
@@ -434,6 +440,16 @@ function render(){
   $("#acct").innerHTML=S.s?`Signed in as ${esc((S.s.email||"").replace("@drsctracker.com",""))}${S.admin()?"":" (view only)"} · <button class="link" id="so">Sign out</button>`:`<button class="link" id="si">Admin</button>`;
   bind();
 }
+/* ---------- Round 1 surprise: picture + screeching cat, once per device ---------- */
+const CATK="jbkl1.cat1";
+function catPop(){try{if(localStorage.getItem(CATK))return;localStorage.setItem(CATK,"1")}catch(e){return}
+  const a=new Audio("media/cat.mp3");a.play().catch(()=>{});
+  const o=document.createElement("div");o.id="catpop";o.innerHTML='<div><img src="media/cat-pop.jpg" alt=""></div>';
+  document.body.appendChild(o);requestAnimationFrame(()=>o.classList.add("on"));
+  const close=()=>{o.classList.remove("on");setTimeout(()=>o.remove(),250)};o.onclick=close;setTimeout(close,4500)}
+document.addEventListener("click",e=>{const sm=e.target.closest("details.rnd[data-r='1'] > summary");
+  if(sm&&!sm.parentNode.open)return catPop();
+  if(e.target.closest("#expAll")){const d=document.querySelector("details.rnd[data-r='1']");if(d&&!d.open)catPop()}},true);
 function go(v,s){view=v;if(s)sub=s;history.replaceState(null,"","#"+view+"/"+sub);render()}
 function bind(){
   const me=$("#me");if(me)me.onchange=()=>{mine=me.value;render()};
